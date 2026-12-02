@@ -1,0 +1,24 @@
+
+/* Pengaturan tampilan khusus dashboard */
+body {
+    overscroll-behavior: none;
+}
+
+/* Menyembunyikan scrollbar horizontal filter */
+.overflow-x-auto {
+    scrollbar-width: none;
+}
+
+.overflow-x-auto::-webkit-scrollbar {
+    display: none;
+}
+
+/* Transisi gambar aset */
+.group img {
+    transition: transform 0.3s ease;
+}
+
+/* Tombol interaktif */
+button {
+    cursor: pointer;
+}
