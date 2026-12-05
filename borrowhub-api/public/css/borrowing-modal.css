@@ -1,0 +1,519 @@
+
+/* ========================================
+   BORROWHUB - BORROWING MODAL
+   Nurul Fikri Color Palette
+======================================== */
+
+:root {
+    --borrow-primary: #07569b;
+    --borrow-primary-dark: #073b70;
+    --borrow-primary-deep: #062d55;
+    --borrow-primary-soft: #eaf3fb;
+
+    --borrow-accent: #f58220;
+    --borrow-accent-dark: #d96c12;
+    --borrow-accent-soft: #fff1e4;
+
+    --borrow-bg: #f5f8fb;
+    --borrow-surface: #ffffff;
+    --borrow-surface-soft: #edf3f8;
+
+    --borrow-text: #172b40;
+    --borrow-muted: #65778a;
+    --borrow-subtle: #91a0ae;
+
+    --borrow-border: #e3eaf0;
+
+    --borrow-success: #16845b;
+    --borrow-success-bg: #e5f5ed;
+
+    --borrow-warning: #b96b16;
+    --borrow-warning-bg: #fff3df;
+}
+
+
+/* ========================================
+   LATAR BELAKANG MODAL
+======================================== */
+
+.borrow-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(6, 45, 85, .48);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.borrow-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   PANEL UTAMA
+======================================== */
+
+.borrow-modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: min(90vh, 780px);
+    overflow-y: auto;
+    padding: 22px;
+    border: 1px solid rgba(7, 86, 155, .12);
+    border-radius: 20px;
+    background: var(--borrow-surface);
+    box-shadow: 0 24px 70px rgba(6, 45, 85, .2);
+    transform: translateY(12px) scale(.98);
+    transition: transform .2s ease;
+}
+
+.borrow-backdrop.show .borrow-modal {
+    transform: translateY(0) scale(1);
+}
+
+
+/* ========================================
+   HEADER MODAL
+======================================== */
+
+.borrow-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.borrow-eyebrow {
+    color: var(--borrow-accent-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+
+.borrow-header h2 {
+    margin: 5px 0 3px;
+    color: var(--borrow-primary-deep);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -.03em;
+}
+
+.borrow-header p {
+    color: var(--borrow-muted);
+    font-size: 12px;
+}
+
+.borrow-close {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: var(--borrow-surface-soft);
+    color: var(--borrow-muted);
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.borrow-close:hover {
+    background: var(--borrow-primary-soft);
+    color: var(--borrow-primary);
+}
+
+
+/* ========================================
+   TAB MODAL
+======================================== */
+
+.borrow-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 16px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--borrow-surface-soft);
+}
+
+.borrow-tab {
+    display: flex;
+    min-height: 39px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--borrow-muted);
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.borrow-tab .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.borrow-tab.active {
+    background: var(--borrow-surface);
+    color: var(--borrow-primary);
+    box-shadow: 0 1px 5px rgba(7, 59, 112, .1);
+}
+
+
+/* ========================================
+   RINGKASAN ASET
+======================================== */
+
+.borrow-selected {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 17px;
+    padding: 11px;
+    border: 1px solid var(--borrow-border);
+    border-radius: 13px;
+    background: var(--borrow-bg);
+}
+
+.borrow-selected-image {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 auto;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--borrow-primary-soft);
+    color: var(--borrow-primary);
+}
+
+.borrow-selected-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.borrow-selected-image img[hidden] {
+    display: none;
+}
+
+.borrow-selected-image .material-symbols-outlined {
+    font-size: 25px;
+}
+
+.borrow-selected-info {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.borrow-selected-info > span {
+    color: var(--borrow-subtle);
+    font-size: 10px;
+}
+
+.borrow-selected-info strong {
+    overflow: hidden;
+    color: var(--borrow-text);
+    font-size: 13px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.borrow-selected-info small {
+    overflow: hidden;
+    color: var(--borrow-muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.borrow-status {
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border-radius: 20px;
+    background: var(--borrow-success-bg);
+    color: var(--borrow-success);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   FORM
+======================================== */
+
+.borrow-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.borrow-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.borrow-field.full {
+    grid-column: 1 / -1;
+}
+
+.borrow-field[hidden] {
+    display: none !important;
+}
+
+.borrow-field > label {
+    color: var(--borrow-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   INPUT DAN SELECT
+======================================== */
+
+.borrow-input-wrap {
+    display: flex;
+    min-width: 0;
+    min-height: 42px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    border: 1px solid var(--borrow-border);
+    border-radius: 10px;
+    background: var(--borrow-bg);
+    color: var(--borrow-subtle);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.borrow-input-wrap:focus-within {
+    border-color: var(--borrow-primary);
+    box-shadow: 0 0 0 3px rgba(7, 86, 155, .09);
+}
+
+.borrow-input-wrap > .material-symbols-outlined {
+    flex: 0 0 auto;
+    font-size: 18px;
+}
+
+.borrow-input-wrap input,
+.borrow-input-wrap select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--borrow-text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.borrow-input-wrap select {
+    cursor: pointer;
+}
+
+
+/* ========================================
+   KONTROL JUMLAH BARANG
+======================================== */
+
+.borrow-quantity {
+    display: flex;
+    min-height: 58px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 11px;
+    border: 1px solid var(--borrow-border);
+    border-radius: 10px;
+    background: var(--borrow-bg);
+}
+
+.borrow-quantity > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.borrow-quantity strong {
+    color: var(--borrow-text);
+    font-size: 11px;
+}
+
+.borrow-quantity small {
+    color: var(--borrow-subtle);
+    font-size: 10px;
+}
+
+.borrow-quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.borrow-quantity-control button {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border: 1px solid var(--borrow-border);
+    border-radius: 8px;
+    background: var(--borrow-surface);
+    color: var(--borrow-primary);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.borrow-quantity-control button:hover {
+    border-color: var(--borrow-primary);
+    background: var(--borrow-primary-soft);
+}
+
+.borrow-quantity-control input {
+    width: 20px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--borrow-text);
+    font-size: 13px;
+    font-weight: 750;
+    text-align: center;
+}
+
+
+/* ========================================
+   INFORMASI ATURAN
+======================================== */
+
+.borrow-rules {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 15px;
+    padding: 10px 11px;
+    border: 1px solid #f4dfc5;
+    border-radius: 10px;
+    background: var(--borrow-warning-bg);
+    color: var(--borrow-warning);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.borrow-rules .material-symbols-outlined {
+    flex: 0 0 auto;
+    font-size: 17px;
+}
+
+.borrow-rules[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   TOMBOL BAWAH
+======================================== */
+
+.borrow-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borrow-border);
+}
+
+.borrow-cancel,
+.borrow-submit {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.borrow-cancel {
+    background: var(--borrow-surface-soft);
+    color: var(--borrow-muted);
+    transition: background .2s ease;
+}
+
+.borrow-cancel:hover {
+    background: #dfe9f1;
+}
+
+.borrow-submit {
+    background: var(--borrow-primary);
+    color: #ffffff;
+    transition: background .2s ease;
+}
+
+.borrow-submit:hover {
+    background: var(--borrow-primary-dark);
+}
+
+.borrow-submit .material-symbols-outlined {
+    font-size: 17px;
+}
+
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 560px) {
+    .borrow-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .borrow-modal {
+        max-height: 94vh;
+        padding: 18px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .borrow-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .borrow-field.full {
+        grid-column: auto;
+    }
+
+    .borrow-tab {
+        font-size: 11px;
+    }
+}

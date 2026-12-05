@@ -1,0 +1,119 @@
+
+/* Reset dasar halaman admin */
+@layer base {
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        overscroll-behavior: none;
+    }
+
+    main > :first-child {
+        margin-top: 0 !important;
+    }
+
+    main > :last-child {
+        margin-bottom: 0 !important;
+    }
+}
+
+button {
+    font-family: inherit;
+}
+
+.admin-dashboard {
+    min-width: 0;
+}
+
+.admin-request-card {
+    border: 1px solid transparent;
+    text-align: left;
+}
+
+.admin-request-card:focus-visible {
+    outline: 3px solid rgb(8 93 170 / 35%);
+    outline-offset: 2px;
+}
+
+.admin-request-card.is-selected {
+    background-image: linear-gradient(to right, #085daa, #0b6dbb);
+    box-shadow: 0 12px 24px -6px rgb(8 93 170 / 22%);
+    color: #fff;
+}
+
+.admin-request-card.is-selected .admin-request-icon {
+    background: rgb(255 255 255 / 20%);
+    color: #fff;
+}
+
+.admin-request-card.is-selected .admin-request-id,
+.admin-request-card.is-selected .admin-request-status {
+    background: rgb(255 255 255 / 22%);
+    color: #fff;
+}
+
+.admin-request-card.is-selected .admin-request-title,
+.admin-request-card.is-selected .admin-request-meta,
+.admin-request-card.is-selected .admin-request-meta .font-medium,
+.admin-request-card.is-selected .admin-request-category,
+.admin-request-card.is-selected .admin-request-chevron {
+    color: rgb(255 255 255 / 90%);
+}
+
+.admin-filter-button {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.admin-filter-button:hover {
+    background-color: #f1f5f9;
+}
+
+.admin-filter-button.is-active {
+    background-color: #085daa;
+    box-shadow: 0 3px 8px rgb(8 93 170 / 18%);
+    color: #fff;
+}
+
+.admin-filter-button.is-active span {
+    color: inherit;
+}
+
+.admin-detail-visual {
+    background-image:
+        radial-gradient(circle at 70% 30%, rgb(255 255 255 / 75%), transparent 28%),
+        linear-gradient(135deg, #f1f5f9, #dbeafe);
+}
+
+.admin-action-message[hidden] {
+    display: none;
+}
+
+@media (min-width: 1200px) and (max-width: 1279px) {
+    body .admin-dashboard .admin-workspace {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    body .admin-dashboard .admin-request-column {
+        grid-column: span 7 / span 7;
+    }
+
+    body .admin-dashboard .admin-verification-panel {
+        position: sticky;
+        top: 5rem;
+        grid-column: span 5 / span 5;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-verification-panel {
+        position: static;
+    }
+}
+
+::-webkit-scrollbar {
+    display: none;
+}

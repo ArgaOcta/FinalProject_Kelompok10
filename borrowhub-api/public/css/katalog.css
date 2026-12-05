@@ -1,0 +1,577 @@
+
+/* ========================================
+   BORROWHUB - CATALOG PAGE
+   Nurul Fikri Color Palette
+   Minimalist & Compact Design
+======================================== */
+
+:root {
+    --catalog-primary: #07569b;
+    --catalog-primary-dark: #073b70;
+    --catalog-primary-deep: #062d55;
+    --catalog-primary-soft: #eaf3fb;
+
+    --catalog-accent: #f58220;
+    --catalog-accent-dark: #d96c12;
+    --catalog-accent-soft: #fff1e4;
+
+    --catalog-bg: #f5f8fb;
+    --catalog-surface: #ffffff;
+    --catalog-surface-soft: #edf3f8;
+
+    --catalog-text: #172b40;
+    --catalog-muted: #65778a;
+    --catalog-subtle: #91a0ae;
+
+    --catalog-border: #e3eaf0;
+
+    --catalog-success: #16845b;
+    --catalog-success-bg: #e5f5ed;
+
+    --catalog-warning: #b96b16;
+    --catalog-warning-bg: #fff3df;
+
+    --catalog-radius: 12px;
+    --catalog-shadow: 0 5px 18px rgba(7, 59, 112, .045);
+}
+
+
+/* ========================================
+   HALAMAN UTAMA
+======================================== */
+
+.catalog-page {
+    min-height: 75vh;
+    padding: 100px 5% 48px;
+    background: var(--catalog-bg);
+    color: var(--catalog-text);
+}
+
+.catalog-section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   INFORMASI KETENTUAN
+======================================== */
+
+.catalog-notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    padding: 12px 16px;
+    margin-bottom: 25px;
+    background: var(--catalog-primary-soft);
+    border: 1px solid #d7e7f5;
+    border-radius: var(--catalog-radius);
+}
+
+.notice-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--catalog-muted);
+    font-size: 12px;
+}
+
+.notice-item .material-symbols-outlined {
+    color: var(--catalog-primary);
+    font-size: 18px;
+}
+
+.notice-item strong {
+    color: var(--catalog-primary);
+    font-weight: 700;
+}
+
+
+/* ========================================
+   HEADER KATALOG
+======================================== */
+
+.catalog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.catalog-eyebrow {
+    color: var(--catalog-accent-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.catalog-heading h1 {
+    margin: 7px 0 5px;
+    color: var(--catalog-primary-deep);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(24px, 3vw, 31px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.catalog-heading p {
+    margin: 0;
+    color: var(--catalog-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   PENCARIAN
+======================================== */
+
+.catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 290px;
+    padding: 10px 13px;
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: 10px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.catalog-search:focus-within {
+    border-color: var(--catalog-primary);
+    box-shadow: 0 0 0 3px rgba(7, 86, 155, .09);
+}
+
+.catalog-search .material-symbols-outlined {
+    color: var(--catalog-subtle);
+    font-size: 19px;
+}
+
+.catalog-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--catalog-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+}
+
+.catalog-search input::placeholder {
+    color: var(--catalog-subtle);
+}
+
+
+/* ========================================
+   FILTER KATALOG
+======================================== */
+
+.catalog-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0;
+}
+
+.filter-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid var(--catalog-border);
+    border-radius: 9px;
+    background: var(--catalog-surface);
+    color: var(--catalog-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.filter-btn .material-symbols-outlined {
+    font-size: 17px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: var(--catalog-primary);
+    background: var(--catalog-primary);
+    color: #ffffff;
+}
+
+.catalog-count {
+    color: var(--catalog-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   GRID KATALOG
+======================================== */
+
+.asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+
+/* ========================================
+   CARD ASET
+======================================== */
+
+.asset-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: var(--catalog-radius);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.asset-card:hover {
+    transform: translateY(-3px);
+    border-color: #b9d2e8;
+    box-shadow: 0 9px 22px rgba(7, 59, 112, .08);
+}
+
+
+/* ========================================
+   GAMBAR ASET
+======================================== */
+
+.asset-image {
+    position: relative;
+    height: 165px;
+    overflow: hidden;
+    background: var(--catalog-surface-soft);
+}
+
+.asset-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .35s ease;
+}
+
+.asset-card:hover .asset-image img {
+    transform: scale(1.035);
+}
+
+
+/* ========================================
+   STATUS KETERSEDIAAN
+======================================== */
+
+.availability {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.availability.available {
+    background: var(--catalog-success-bg);
+    color: var(--catalog-success);
+}
+
+.availability.limited {
+    background: var(--catalog-warning-bg);
+    color: var(--catalog-warning);
+}
+
+
+/* ========================================
+   INFORMASI ASET
+======================================== */
+
+.asset-info {
+    flex: 1;
+    padding: 14px 15px 9px;
+}
+
+.asset-category {
+    display: inline-block;
+    color: var(--catalog-primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .65px;
+    text-transform: uppercase;
+}
+
+.asset-info h2 {
+    margin: 7px 0 8px;
+    color: var(--catalog-primary-deep);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.asset-info p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--catalog-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.asset-info p .material-symbols-outlined {
+    flex-shrink: 0;
+    color: var(--catalog-subtle);
+    font-size: 15px;
+}
+
+
+/* ========================================
+   TOMBOL AKSI
+======================================== */
+
+.asset-action {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin: 7px 15px 15px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.asset-action:hover {
+    transform: translateY(-1px);
+}
+
+.asset-action .material-symbols-outlined {
+    font-size: 16px;
+}
+
+/* Tombol Pinjam: biru Nurul Fikri */
+.primary-action {
+    background: var(--catalog-primary);
+    color: #ffffff;
+}
+
+.primary-action:hover {
+    background: var(--catalog-primary-dark);
+}
+
+/* Tombol Booking: aksen orange Nurul Fikri */
+.secondary-action {
+    background: var(--catalog-accent-soft);
+    color: var(--catalog-accent-dark);
+}
+
+.secondary-action:hover {
+    background: #ffe5cc;
+}
+
+
+/* ========================================
+   KATALOG KOSONG
+======================================== */
+
+.empty-catalog {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--catalog-muted);
+    background: var(--catalog-surface);
+    border: 1px dashed var(--catalog-border);
+    border-radius: var(--catalog-radius);
+}
+
+.empty-catalog .material-symbols-outlined {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--catalog-subtle);
+    font-size: 35px;
+}
+
+.empty-catalog strong {
+    display: block;
+    color: var(--catalog-primary-deep);
+    font-size: 13px;
+}
+
+.empty-catalog p {
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+
+/* ========================================
+   PAGINATION
+======================================== */
+
+.catalog-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    color: var(--catalog-muted);
+    font-size: 11px;
+}
+
+.catalog-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.catalog-pagination button,
+.catalog-pagination .current-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.catalog-pagination button {
+    background: var(--catalog-surface);
+    color: var(--catalog-muted);
+}
+
+.catalog-pagination button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.catalog-pagination .current-page {
+    background: var(--catalog-primary);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   UTILITAS
+======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+    .catalog-page {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
+
+    .asset-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .catalog-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .catalog-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+    .catalog-page {
+        padding: 95px 16px 38px;
+    }
+
+    .catalog-notice {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .catalog-heading {
+        margin-bottom: 18px;
+    }
+
+    .catalog-heading h1 {
+        font-size: 24px;
+    }
+
+    .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .catalog-filters {
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+
+    .filter-btn {
+        flex-shrink: 0;
+    }
+
+    .asset-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .asset-image {
+        height: 195px;
+    }
+
+    .asset-info {
+        padding: 13px 14px 8px;
+    }
+
+    .asset-action {
+        margin: 7px 14px 14px;
+    }
+
+    .catalog-pagination {
+        font-size: 10px;
+    }
+}
